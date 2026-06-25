@@ -1,0 +1,38 @@
+---
+title: How a Component Rewrite Cut Page Load by 37%
+slug: shipping-37-percent-faster
+description: Performance wins rarely come from one clever trick. They come from a hundred small, boring decisions made consistently. Here are the ones that moved the needle.
+date: "2026-01-09"
+tags:
+  - Performance
+  - React
+  - Frontend
+---
+
+## The boring truth about performance
+
+There's a myth that performance work is glamorous — a heroic profiling session that uncovers
+one catastrophic bottleneck. In practice, the 37% I shaved off page load came from a stack
+of unglamorous decisions, none individually impressive.
+
+## What actually moved the needle
+
+- **Component-level code splitting.** The biggest single win. Most of the JS on the first
+  screen wasn't needed for the first screen.
+- **Killing layout thrash.** Animations that read and wrote layout in the same frame were
+  forcing synchronous reflows. Batching reads then writes fixed it for free.
+- **Right-sizing images.** Serving a 2000px hero to a 400px phone is the most common, most
+  ignored waste on the web.
+- **Deferring the non-critical.** Analytics, chat widgets, fonts — none of it belongs in the
+  critical path.
+
+## Measure the thing the user feels
+
+Lighthouse scores are a proxy. The number that mattered was time-to-interactive on a
+mid-range Android over throttled 4G — the device most of our users actually held. Optimize
+for the P75 device, not the MacBook you're building on.
+
+## The takeaway
+
+Performance is a practice, not a project. The teams that stay fast are the ones who treat a
+regression like a bug, not a backlog item.

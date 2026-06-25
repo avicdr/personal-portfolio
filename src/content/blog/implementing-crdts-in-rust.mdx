@@ -1,0 +1,41 @@
+---
+title: What I Learned Implementing CRDTs in Rust
+slug: implementing-crdts-in-rust
+description: Conflict-free replicated data types are easy to admire and brutal to build. Notes from writing a CRDT-native relational engine from scratch.
+date: "2026-02-18"
+tags:
+  - Rust
+  - Distributed Systems
+  - CRDTs
+---
+
+## Convergence is a promise, not a feature
+
+The seductive thing about CRDTs is the guarantee: any two replicas that have seen the same
+set of operations will end up in the same state, regardless of order. The brutal thing is
+that the guarantee is only as good as your weakest merge function.
+
+When I started building a CRDT-native relational database, I assumed the hard part would be
+the data structures. It wasn't. The hard part was the invariants relational users take for
+granted — `UNIQUE`, in particular.
+
+## The UNIQUE problem
+
+A uniqueness constraint is a statement about *all* rows. CRDTs are local by design. Reconcile
+those two facts during a split-brain — where two partitions both insert the same key — and
+you have a genuine impossibility unless you add coordination.
+
+My answer was a reservation protocol: claiming a unique value is itself a CRDT operation that
+either wins deterministically or yields, so that when partitions heal, exactly one writer
+keeps the value and the other is told, after the fact, that it lost.
+
+## Hybrid logical clocks earn their keep
+
+Wall clocks lie. Lamport clocks lose physical meaning. Hybrid Logical Clocks give you both
+causal ordering *and* a timestamp you can read — which turned out to be essential for an
+observability layer that humans actually look at.
+
+## The lesson
+
+If you take one thing from building a CRDT system: write the chaos harness first. You cannot
+reason your way to confidence about convergence. You have to watch it heal.

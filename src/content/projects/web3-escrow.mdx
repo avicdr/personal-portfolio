@@ -1,0 +1,47 @@
+---
+title: Web3 Collaboration Escrow
+slug: web3-escrow
+cover: /escrow.jpg
+tagline: Trustless milestones for developers and enterprises.
+summary: A collaboration platform with smart-contract escrow that releases payment only when milestones are verifiably met — removing the need for either party to trust the other.
+year: "2026"
+role: Full Stack & Contracts
+category: Blockchain
+stack:
+  - Solidity
+  - Smart Contracts
+  - Node.js
+  - React
+featured: true
+accent: "#34d399"
+repo: https://github.com/avicdr
+order: 3
+metrics:
+  - label: Settlement
+    value: On-chain
+  - label: Trust model
+    value: Trustless
+  - label: Release
+    value: Milestone-gated
+---
+
+## The problem
+
+Freelance collaboration runs on trust that often isn't there. The client fears paying for
+work that never ships; the developer fears shipping work that never gets paid. Escrow
+solves it — but traditional escrow means trusting a third party too.
+
+## The approach
+
+Smart-contract escrow removes the middleman. Funds lock into a contract at the start of a
+milestone and release **only** when the milestone is verified on-chain. Neither side can
+unilaterally cheat the other; the contract is the arbiter.
+
+- Milestone definitions and verification encoded in Solidity.
+- A React + Node.js interface that makes on-chain interactions feel like a normal SaaS app.
+- Clear state for both parties: what's locked, what's released, what's pending.
+
+## The takeaway
+
+Blockchain is overused, but escrow is one of the genuinely right fits — a place where
+"don't trust, verify" maps cleanly onto a real human problem.

@@ -1,0 +1,43 @@
+---
+title: Offline AI-Powered Debugger
+slug: offline-ai-debugger
+cover: /bug.jpg
+tagline: A debugging copilot that never phones home.
+summary: An autonomous tool that analyzes code execution and diagnoses errors entirely offline, suggesting refactors through a local LLM pipeline.
+year: "2026"
+role: Builder
+category: Developer Tools
+stack:
+  - Python
+  - Local LLM Pipeline
+featured: true
+accent: "#22d3ee"
+repo: https://github.com/avicdr
+order: 2
+metrics:
+  - label: Privacy
+    value: 100% local
+  - label: Network
+    value: Zero calls
+  - label: Output
+    value: Refactor-ready
+---
+
+## Why offline
+
+Every "AI debugger" I tried wanted my source code on someone else's servers. For real
+codebases — client work, anything under NDA — that's a non-starter. The constraint became
+the feature: **what can a debugging assistant do with zero network access?**
+
+## What it does
+
+- Traces code execution and captures the actual failure state, not just the stack trace.
+- Diagnoses the root cause with a **local LLM pipeline** running entirely on-device.
+- Proposes concrete refactors you can apply, with reasoning attached.
+
+## The interesting part
+
+The hard problem wasn't the model — it was the context. A local model has a tight budget,
+so the tool has to be ruthless about what slice of the program it feeds in: the failing
+frame, its callers, the relevant types, and nothing else. Getting that retrieval right is
+what makes a small local model punch above its weight.

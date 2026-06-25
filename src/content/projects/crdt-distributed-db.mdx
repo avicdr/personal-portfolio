@@ -1,0 +1,68 @@
+---
+title: CRDT-Native Distributed Relational Database
+slug: crdt-distributed-db
+cover: /crdt.jpg
+tagline: An OLTP engine that never says "merge conflict."
+summary: A from-scratch distributed relational database in Rust with conflict-free replication, plus a real-time observability dashboard that visualizes convergence under chaos.
+year: "2026"
+role: Architect & Sole Engineer
+category: Distributed Systems
+stack:
+  - Rust
+  - Axum
+  - Tokio
+  - Next.js
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - React Flow
+  - WebSockets
+featured: true
+accent: "#7c5cff"
+repo: https://github.com/avicdr
+order: 1
+metrics:
+  - label: Replication
+    value: Conflict-free
+  - label: Clock
+    value: Hybrid Logical
+  - label: Failure model
+    value: Split-brain safe
+---
+
+## The premise
+
+Relational databases are built on a comfortable lie: that there is one place where the
+truth lives. The moment you replicate across regions, that lie breaks, and you inherit
+a choice — block writes, or reconcile conflicts by hand.
+
+I wanted a third option: a relational engine where **every replica can accept writes,
+offline, forever, and still converge to the same state** without a coordinator. So I
+built one from scratch in Rust.
+
+## What it does
+
+- **Conflict-free replication** using Multi-Value Registers (MVRs) so concurrent writes
+  to the same cell are preserved rather than silently dropped.
+- **Hybrid Logical Clocks** to order events with causal precision without trusting wall
+  clocks across machines.
+- **Tombstone-based deletes** so a delete on one node can't be resurrected by a stale
+  replica that never saw it.
+- **A uniqueness-reservation protocol** that keeps `UNIQUE` constraints honest even
+  during a split-brain — the hardest invariant to preserve without consensus.
+
+## The observability layer
+
+A database that converges silently is impossible to trust. So I built a Next.js + React
+dashboard that makes the invisible visible: peer clusters, multi-hop peer-to-peer sync,
+conflict resolution as it happens, and eventual convergence — all rendered live over
+WebSockets with React Flow.
+
+Then I attacked it. Chaos-engineered latency and packet loss, injected on demand, so you
+can watch the system fracture and heal in real time.
+
+## What I learned
+
+CRDTs are easy to admire and brutal to implement correctly. The uniqueness-reservation
+protocol alone went through four rewrites. The payoff: a mental model for distributed
+state that now informs how I think about every multi-user feature I touch.
